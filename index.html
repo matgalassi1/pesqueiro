@@ -3,267 +3,413 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rancho do Tigre</title>
-<meta name="claude:search" content="Site de um pesqueiro com um lago pequeno e raso cheio de peixes de couro grandes. Mostra fotos reais de peixes tirados no lago, como pirarucu, pirarara, tambaqui, cachara, cachapira e pira-onça, a diária, as regras do rancho e o contato pelo Instagram. Visual escuro e cru, com fotos grandes, letras condensadas e laranja como destaque.">
-<meta name="description" content="Rancho do Tigre: um lago pequeno e raso cheio de pirarucu, jaú, cachara, pirarara, cachapira, tambaqui e pira-onça. Diária a partir de R$ 50.">
+<title>Pesqueiro Águas Claras</title>
+<meta name="description" content="Pesque-pague e pesque-solte com três lagos, restaurante e quiosques na beira d'água.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, cru: pesqueiro de peixe grande, sem enfeite, a foto do peixe fala
-   IDEA a parede do rancho com foto de peixe, preço pintado e regra escrita em letra grossa
-   PICTURE foto real de jaú em tela cheia na abertura; cada espécie com sua foto
-   COLOUR carvão de fundo, branco-osso no texto, laranja de tigre como único destaque; a mesma noite nos dois temas
-   TYPE Anton (letreiro condensado) + Barlow
-   LAYOUT foto cheia com o nome por cima no canto de baixo; seções em faixas com fio grosso no topo; no celular empilha */
-:root{color-scheme:dark;--bg:#141210;--bg2:#1d1a16;--ink:#efe9df;--mute:#aaa196;--line:#3a342c;--or:#f07c1a;--or2:#c85f08}
+/* VOICE occasion: a placa pintada à mão na entrada do pesqueiro, calorosa e direta
+   IDEA a placa de madeira da estrada + o quadro de preços pendurado no quiosque
+   PICTURE lago no fim de tarde: morros, píer, pescador sentado, boia vermelha fazendo ondas
+   COLOUR água funda (azul-petróleo) domina, madeira/ocre apoia, vermelho da boia como destaque
+   TYPE Alfa Slab One (letreiro de placa) + Nunito Sans
+   LAYOUT título no céu, cena larga logo abaixo, faixas inteiras; no celular empilha título, cena, botões */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08191f);--ink:light-dark(#10262c,#e7f1f0);--mute:light-dark(#4a6268,#9db5b6);
+--lake:light-dark(#0f5563,#0d3a45);--lake2:light-dark(#0a3f4a,#061f27);--onlake:#f3f8f6;
+--wood:light-dark(#e3a33b,#d29634);--wood2:light-dark(#b97a22,#8f6220);--bob:light-dark(#e4442b,#ff5a3f);
+--panel:light-dark(#f2f7f6,#0e252c);--line:light-dark(#d3e1e0,#1d3a42);
+--sky1:light-dark(#f2a84f,#0a1a30);--sky2:light-dark(#fde2ab,#24405e);--sun:light-dark(#fff3cf,#eee8cc);
+--h1:light-dark(#9db99a,#1f3a45);--h2:light-dark(#5f8f63,#16302f);--h3:light-dark(#356b45,#0e2524);
+--w1:light-dark(#4f9aa3,#1c4458);--w2:light-dark(#0f5563,#071c26);--glint:light-dark(#fff1c4,#cfd8d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Arial Narrow",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance;text-transform:uppercase}
-h2{font-size:clamp(38px,5.2vw,64px);margin-bottom:14px}
-h3{font-size:28px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);margin-bottom:12px}
+h3{font-size:21px}
 p{margin:0 0 12px}
 a{color:inherit}
-img{max-width:100%;display:block}
-.band{padding-block:clamp(44px,6vw,90px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
-.rule{border-top:6px solid var(--ink);padding-top:18px}
-.lead{font-size:19px;max-width:58ch;color:var(--mute)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 24px;font-weight:800;text-decoration:none;border:2px solid transparent;font-size:16px;font-family:inherit;text-transform:uppercase}
-.btn.or{background:var(--or);color:#140a02}
-.btn.or:hover{background:#ff923a}
-.btn.ln{border-color:var(--ink)}
-.btn.ln:hover{background:var(--ink);color:var(--bg)}
-.btn svg{width:20px;height:20px}
-a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.lead{font-size:17px;max-width:62ch;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.red{background:var(--bob);color:#fff}
+.btn.red:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:currentColor;background:transparent;color:inherit}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--wood);outline-offset:2px}
 /* topo */
-header{position:sticky;top:0;z-index:5;background:#0b0a09;border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:14px;max-width:1240px;margin-inline:auto;padding:6px max(5vw,16px);flex-wrap:wrap}
-.brand{font-family:Anton,Impact,sans-serif;font-size:24px;text-decoration:none;text-transform:uppercase;white-space:nowrap}
-.brand span{color:var(--or)}
-.links{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
-.links a{flex:none;padding:12px 10px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mute)}
-.links a:hover{color:var(--ink)}
-.nav .btn{min-height:44px;padding:8px 16px;font-size:14px}
+header{position:sticky;top:0;z-index:5;background:var(--lake2);color:var(--onlake)}
+.nav{display:flex;align-items:center;gap:16px;max-width:1240px;margin-inline:auto;padding:8px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Alfa Slab One",serif;font-size:19px;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.links a{flex:none;padding:12px 10px;text-decoration:none;font-weight:600;font-size:15px;opacity:.9}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.nav .btn{min-height:44px;padding:8px 18px}
 @media(max-width:760px){.links{order:3;flex-basis:100%;margin-inline:-10px}.nav{row-gap:0}}
 /* abertura */
-.hero{background:#0b0a09}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px 56px;align-items:center}
-.hero figure{margin:0;position:relative}
-.hero figure img{width:100%;aspect-ratio:780/564;object-fit:cover}
-.hero figcaption{margin-top:8px;font-size:14px;color:var(--mute)}
-.hero h1{font-size:clamp(60px,8.6vw,124px);line-height:.92;max-width:8ch}
-.hero h1 span{color:var(--or)}
-.hero p{font-size:20px;max-width:40ch;margin:18px 0 0}
-.facts{display:flex;flex-wrap:wrap;gap:0;margin-top:26px;border-top:2px solid #efe9df55;max-width:560px}
-.facts div{flex:1 1 9em;padding:12px 18px 0 0}
-.facts b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1.1;white-space:nowrap;color:var(--or)}
-.facts span{font-size:15px;color:var(--mute)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.hero figure{order:2}}
-/* o lago */
-.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 64px}
-.pts{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.pts li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
-.pts li:first-child{border-top:1px solid var(--line)}
-.pts h3{font-size:24px;color:var(--or)}
-.pts p{margin:0;color:var(--mute)}
-@media(max-width:860px){.lgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.pts li{grid-template-columns:minmax(0,1fr)}}
+.hero{background:linear-gradient(var(--sky1),var(--sky2));color:light-dark(#2a1606,#f3f0e2)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-top:clamp(32px,5vw,64px);padding-bottom:8px}
+.hero h1{font-size:clamp(44px,7.4vw,92px)}
+.hero p{font-size:18px;max-width:46ch;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:light-dark(#2a160622,#ffffff22);border-radius:14px;overflow:hidden}
+.facts div{background:light-dark(#fff7e3cc,#0a1a30aa);padding:14px 16px}
+.facts b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:24px;line-height:1.1;white-space:nowrap}
+.facts span{font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.scene{display:block;width:100%;height:clamp(240px,40vw,540px)}
+.ripple{transform-box:fill-box;transform-origin:center;animation:rip 3.2s ease-out infinite}
+.ripple.b{animation-delay:1.6s}
+@keyframes rip{from{transform:scale(.3);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.bobber{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.ripple,.bobber{animation:none}}
+@media(max-width:760px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+/* faixa do lago */
+.lakeband{background:var(--lake);color:var(--onlake)}
+.lakeband .lead{color:#c9e0df}
+.lakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.lk{background:#ffffff12;border:1px solid #ffffff26;border-radius:18px;padding:20px;display:grid;grid-template-rows:150px auto;gap:12px}
+.lk svg{width:100%;height:150px}
+.lk dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0 0;font-size:15px}
+.lk dt{color:#a9cbc9}.lk dd{margin:0;font-weight:600}
+.tag{display:inline-block;background:var(--wood);color:#2a1606;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+@media(max-width:900px){.lakes{grid-template-columns:minmax(0,1fr)}.lk{grid-template-columns:minmax(0,180px) minmax(0,1fr);grid-template-rows:auto;align-items:center}}
+@media(max-width:520px){.lk{grid-template-columns:minmax(0,1fr)}}
 /* peixes */
-.peixes{background:var(--bg2)}
-.fish{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:30px;background:var(--line);border:2px solid var(--line)}
-.fc{background:var(--bg);display:grid;grid-template-rows:auto 1fr}
-.ph{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;background:#0b0a09}
-.ph figure{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover}
-.ph figcaption{position:absolute;left:8px;bottom:8px;background:#0b0a09d9;padding:2px 8px;font-size:13px;font-weight:600}
-.fc .tx{padding:18px 22px 24px}
-.fc .sci{font-style:italic;color:var(--mute);font-size:15px;margin:2px 0 10px}
-.fc p{margin:0;font-size:16px;max-width:62ch}
-.fc.wide{grid-column:1/-1}
-.fc.big{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto}
-.fc.big .tx{align-self:end;padding:28px}
-.fc.big h3,.fc.wide h3{font-size:clamp(32px,4vw,52px)}
-.note{margin-top:14px;font-size:14px;color:var(--mute)}
-@media(max-width:700px){.fish{grid-template-columns:minmax(0,1fr)}.fc.big{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.ph{grid-auto-flow:row}}
-/* diária */
-.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px 64px;align-items:end}
-.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:2px solid var(--ink)}
-.price{padding:22px 24px}
-.price+.price{border-left:2px solid var(--ink)}
-.price.main{background:var(--or);color:#140a02}
-.price span{font-weight:800;font-size:16px;text-transform:uppercase}
-.price strong{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(68px,9vw,112px);line-height:1;white-space:nowrap;margin:8px 0 6px}
-.price strong small{font-size:.32em;margin-right:6px;vertical-align:.9em}
-.price p{margin:0;font-size:15px}
-@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:440px){.board{grid-template-columns:minmax(0,1fr)}.price+.price{border-left:0;border-top:2px solid var(--ink)}}
-/* regras */
-.regras{background:var(--bg2)}
-.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px 64px;align-items:start}
-.rules{list-style:none;padding:0;margin:0}
-.rules li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.rules li:first-child{border-top:1px solid var(--line)}
-.rules .ic{font-family:Anton,Impact,sans-serif;font-size:40px;line-height:1;color:#e2412e;text-align:center}
-.rules .ok .ic{color:var(--or)}
-.rules b{display:block;font-size:19px;font-weight:800}
-.rules span{color:var(--mute);font-size:16px}
-.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:26px;background:var(--line);border:2px solid var(--line)}
-.kit div{background:var(--bg);padding:16px 18px}
-.kit h3{font-size:22px;margin-bottom:8px}
-.kit ul{margin:0;padding-left:20px}
-@media(max-width:820px){.rgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.kit{grid-template-columns:minmax(0,1fr)}}
-/* contato */
-.contato{background:var(--or);color:#140a02}
-.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center}
-.contato .lead{color:#3b1d04}
-.ig{background:#140a02;color:var(--ink);padding:24px;display:grid;gap:6px}
-.ig .at{font-family:Anton,Impact,sans-serif;font-size:clamp(28px,3.4vw,40px);overflow-wrap:anywhere}
-@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}}
-footer{background:#0b0a09;color:var(--mute);font-size:14px}
-footer .wrap{display:grid;gap:10px}
-footer .row{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:var(--ink)}
-footer a{color:var(--mute)}
+.fish{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.fc{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--panel)}
+.fc svg{width:100%;height:110px;display:block}
+.fc .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fc .kg{font-weight:800;white-space:nowrap;color:var(--bob)}
+.fc p{font-size:15px;color:var(--mute);margin:4px 0 0}
+@media(max-width:900px){.fish{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fish{grid-template-columns:minmax(0,1fr)}}
+/* preços: quadro de madeira */
+.woodband{background:var(--wood);color:#24140a}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:24px}
+.sheet{background:light-dark(#fffaf0,#1e1408);color:light-dark(#24140a,#f6e8cf);border-radius:16px;padding:22px 24px;box-shadow:0 3px 0 var(--wood2)}
+.sheet h3{margin-bottom:10px}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet td{padding:10px 0;border-bottom:1px dashed light-dark(#d9c39a,#5a4424);vertical-align:top}
+.sheet tr:last-child td{border-bottom:0}
+.sheet td:last-child{text-align:right;font-weight:800;white-space:nowrap;padding-left:16px;font-variant-numeric:tabular-nums}
+.sheet small{display:block;font-size:14px;opacity:.75}
+.note{font-size:15px;margin-top:18px;max-width:70ch}
+@media(max-width:760px){.board{grid-template-columns:minmax(0,1fr)}}
+/* estrutura */
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px;margin-top:28px}
+.ft svg{width:44px;height:44px;color:var(--lake);margin-bottom:8px}
+:root[data-theme=dark] .ft svg{color:var(--wood)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ft svg{color:var(--wood)}}
+.ft h3{font-size:18px;margin-bottom:4px}
+.ft p{font-size:15px;color:var(--mute)}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.feat{grid-template-columns:minmax(0,1fr)}}
+/* horários e regras */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.hours{list-style:none;padding:0;margin:16px 0 0}
+.hours li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hours b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:20px;white-space:nowrap}
+.hours .off b{color:var(--mute)}
+.rules{padding-left:1.2em;margin:16px 0 0}
+.rules li{margin-bottom:10px}
+.rules li::marker{color:var(--bob)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+/* como chegar */
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:30px;position:relative}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:15px;border-top:4px dashed var(--wood)}
+.stop{position:relative;text-align:center;padding:0 8px}
+.stop i{display:block;width:34px;height:34px;margin:0 auto 10px;border-radius:50%;background:var(--bg);border:4px solid var(--lake)}
+.stop:last-child i{background:var(--bob);border-color:var(--bob)}
+.stop b{display:block}
+.stop span{font-size:14px;color:var(--mute)}
+.addr{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+@media(max-width:700px){.route{grid-template-columns:minmax(0,1fr)}.route::before{left:15px;right:auto;top:10px;bottom:10px;border-top:0;border-left:4px dashed var(--wood)}.stop{text-align:left;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 14px;padding:0 0 18px}.stop i{margin:0;grid-row:span 2}}
+/* rodapé */
+footer{background:#061418;color:#c6d6d5;font-size:15px}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:24px}
+footer h3{font-size:17px;color:#fff;margin-bottom:8px}
+footer p{margin:0 0 4px}
+.sample{font-size:13px;opacity:.7;margin-top:28px}
+@media(max-width:820px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.foot{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></symbol>
-</svg>
 
 <header>
   <nav class="nav" aria-label="Principal">
-    <a class="brand" href="#inicio">Rancho do <span>Tigre</span></a>
+    <a class="logo" href="#inicio">
+      <svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><line x1="13" y1="0" x2="13" y2="8" stroke="currentColor" stroke-width="2"/><path d="M3 18a10 10 0 0 1 20 0z" fill="#e4442b"/><path d="M3 18a10 10 0 0 0 20 0z" fill="#fff"/><rect x="11" y="27" width="4" height="7" rx="2" fill="currentColor"/></svg>
+      Águas Claras
+    </a>
     <div class="links">
-      <a href="#lago">O lago</a><a href="#peixes">Peixes</a><a href="#diaria">Diária</a><a href="#regras">Regras</a><a href="#contato">Contato</a>
+      <a href="#lagos">Lagos</a><a href="#peixes">Peixes</a><a href="#precos">Preços</a><a href="#estrutura">Estrutura</a><a href="#horarios">Horários</a><a href="#chegar">Como chegar</a>
     </div>
-    <a class="btn or" href="https://www.instagram.com/ranchodotigre_05/" rel="noopener"><svg><use href="#insta"/></svg>Instagram</a>
   </nav>
 </header>
 
-<main>
-<section class="hero band" id="inicio">
-  <div class="wrap hgrid">
+<section class="hero" id="inicio">
+  <div class="wrap band top">
     <div>
-    <h1>Rancho do <span>Tigre</span></h1>
-    <p>Um lago só, pequeno e raso, cheio de peixe de couro grande. O peixe está perto e a briga é pesada.</p>
-    <div class="facts">
-      <div><b>R$ 70</b><span>dia inteiro</span></div>
-      <div><b>R$ 50</b><span>meio período</span></div>
-      <div><b>7</b><span>espécies no lago</span></div>
-    </div>
-    <div class="cta">
-      <a class="btn or" href="https://www.instagram.com/ranchodotigre_05/" rel="noopener"><svg><use href="#insta"/></svg>Falar com o rancho</a>
-      <a class="btn ln" href="#peixes">Ver os peixes</a>
-    </div>
-</div>
-    <figure><img src="img/rancho/pirarara-2.jpg" alt="Pescadora segurando uma pirarara de rabo vermelho na beira do lago do rancho"><figcaption>Pirarara tirada no lago do rancho.</figcaption></figure>
-  </div>
-</section>
-
-<section class="band" id="lago">
-  <div class="wrap lgrid rule">
-    <div>
-      <h2>Lago pequeno, peixe grande</h2>
-      <p class="lead">Nada de represa enorme onde o peixe some. No Rancho do Tigre é um lago só, pequeno e raso, com muito peixe de couro. A água mexe, a vara enverga e a briga acontece ali na sua frente.</p>
-    </div>
-    <ul class="pts">
-      <li><h3>Raso</h3><p>Pouca profundidade: o peixe anda perto da isca e você vê a movimentação.</p></li>
-      <li><h3>Cheio</h3><p>Pirarucu, jaú, cachara, pirarara, cachapira e pira-onça, além dos tambaquis.</p></li>
-      <li><h3>Pesado</h3><p>Peixe de couro grande. Venha com equipamento que aguenta tranco.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="band peixes" id="peixes">
-  <div class="wrap rule">
-    <h2>O que tem no lago</h2>
-    <p class="lead">Sete peixes de briga, do pirarucu ao tambaqui. Prepare a linha e o braço.</p>
-    <div class="fish" id="fish"></div>
-    <p class="note">Fotos de peixes tirados no rancho. Só a do jaú é ilustrativa (créditos no rodapé).</p>
-  </div>
-</section>
-
-<section class="band" id="diaria">
-  <div class="wrap pgrid rule">
-    <div>
-      <h2>Diária</h2>
-      <p class="lead">Valores a partir de 14/08/2026. Escolha o período, chegue e pesque.</p>
-      <p style="color:var(--mute);margin:0">Horários e funcionamento: confirme pelo direct do Instagram antes de vir.</p>
-    </div>
-    <div class="board">
-      <div class="price main"><span>Dia inteiro</span><strong><small>R$</small>70</strong><p>Pesca o dia todo no lago.</p></div>
-      <div class="price"><span>Meio período</span><strong><small>R$</small>50</strong><p>Manhã ou tarde.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band regras" id="regras">
-  <div class="wrap rgrid rule">
-    <div>
-      <h2>Regras do rancho</h2>
-      <p class="lead">Regras simples para o peixe continuar forte e o lago bom para todo mundo. Quem não segue, não pesca.</p>
-      <div class="kit">
-        <div><h3>Pode trazer</h3><ul><li>Anzol sem fisga</li><li>Linha monofilamento</li><li>Um anzol por linha</li><li>Até duas varas</li></ul></div>
-        <div><h3>Fica em casa</h3><ul><li>Anzol com fisga</li><li>Linha multifilamento</li><li>Cabresto e elástico</li><li>Linha com dois anzóis</li></ul></div>
+      <h1>Pesqueiro Águas Claras</h1>
+      <p>Pesque-pague e pesque-solte em três lagos de água limpa, com restaurante, quiosques na beira d'água e equipamento para alugar. Venha passar o dia com a família.</p>
+      <div class="cta">
+        <a class="btn red" href="#chegar">Como chegar</a>
+        <a class="btn ghost" href="#precos">Ver preços</a>
       </div>
     </div>
-    <ul class="rules" id="rules"></ul>
-  </div>
-</section>
-
-<section class="band contato" id="contato">
-  <div class="wrap cgrid">
-    <div>
-      <h2>Bora pescar no Tigre?</h2>
-      <p class="lead">Endereço, horários e novidades estão no Instagram do rancho. Manda um direct antes de vir.</p>
-    </div>
-    <div class="ig">
-      <span>Instagram</span>
-      <span class="at">@ranchodotigre_05</span>
-      <a class="btn or" href="https://www.instagram.com/ranchodotigre_05/" rel="noopener" style="margin-top:8px"><svg><use href="#insta"/></svg>Abrir o perfil</a>
+    <div class="facts" aria-label="Resumo">
+      <div><b>3 lagos</b><span>36 mil m² de lâmina d'água</span></div>
+      <div><b>6 espécies</b><span>de tilápia a pintado</span></div>
+      <div><b>6h às 18h</b><span>de quarta a domingo</span></div>
+      <div><b>R$ 30</b><span>entrada no pesque-pague</span></div>
     </div>
   </div>
+  <svg class="scene" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Lago no fim de tarde com píer, pescador e boia na água">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky2)"/><stop offset="1" style="stop-color:var(--sun)"/></linearGradient>
+      <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w1)"/><stop offset="1" style="stop-color:var(--w2)"/></linearGradient>
+      <g id="tree"><rect x="-4" y="-6" width="8" height="26" fill="#3b2a1a"/><circle cx="0" cy="-24" r="22"/><circle cx="-16" cy="-10" r="16"/><circle cx="16" cy="-10" r="16"/></g>
+      <g id="reed"><path d="M0 0 Q4 -50 2 -90" stroke-width="4" fill="none"/><ellipse cx="2" cy="-92" rx="5" ry="16" fill="#6b4422"/></g>
+    </defs>
+    <rect width="1440" height="600" fill="url(#sky)"/>
+    <circle cx="1060" cy="250" r="64" style="fill:var(--sun)"/>
+    <circle cx="1060" cy="250" r="96" style="fill:var(--sun)" opacity=".25"/>
+    <path d="M0 330 C160 250 300 270 430 300 C560 330 640 240 800 260 C960 280 1080 300 1200 270 C1320 245 1400 270 1440 280 V380 H0Z" style="fill:var(--h1)"/>
+    <path d="M0 360 C120 320 260 330 380 350 C520 370 600 320 720 330 C860 340 980 360 1440 340 V390 H0Z" style="fill:var(--h2)"/>
+    <g id="trees" style="fill:var(--h3)"></g>
+    <!-- quiosque na margem -->
+    <g transform="translate(250 372)">
+      <rect x="-50" y="-34" width="6" height="36" fill="#5b3b1f"/><rect x="44" y="-34" width="6" height="36" fill="#5b3b1f"/>
+      <path d="M-74 -30 L0 -78 L74 -30 Z" style="fill:var(--wood)"/><path d="M0 -78 L74 -30 H0Z" style="fill:var(--wood2)"/>
+      <rect x="-30" y="-14" width="60" height="6" fill="#5b3b1f"/>
+    </g>
+    <rect y="380" width="1440" height="220" fill="url(#wat)"/>
+    <g style="fill:var(--glint)" opacity=".55">
+      <rect x="1010" y="398" width="100" height="4" rx="2"/><rect x="1025" y="416" width="70" height="4" rx="2"/><rect x="1035" y="436" width="50" height="3" rx="2"/><rect x="1045" y="456" width="30" height="3" rx="2"/>
+      <rect x="180" y="470" width="80" height="3" rx="2" opacity=".5"/><rect x="420" y="520" width="120" height="3" rx="2" opacity=".5"/><rect x="760" y="560" width="90" height="3" rx="2" opacity=".5"/>
+    </g>
+    <!-- píer -->
+    <g>
+      <path d="M880 452 L1440 452 L1440 470 L880 470Z" fill="#6b4422"/>
+      <path d="M880 444 L1440 432 L1440 452 L880 452Z" style="fill:var(--wood)"/>
+      <g id="posts" fill="#4a2e16"></g>
+      <path d="M880 470 L1440 470 L1440 482 L880 482Z" fill="#000" opacity=".18"/>
+    </g>
+    <!-- pescador -->
+    <g transform="translate(940 444)">
+      <path d="M-6 0 L-2 34 L8 34 L6 0Z" fill="#2c3e50"/><path d="M8 0 L14 32 L24 32 L18 0Z" fill="#34495e"/>
+      <path d="M-14 0 C-16 -40 -10 -58 6 -60 C22 -58 28 -40 26 0Z" fill="#c0392b"/>
+      <path d="M6 -60 C22 -58 28 -40 26 0 H10Z" fill="#000" opacity=".15"/>
+      <circle cx="6" cy="-70" r="12" fill="#c98b5e"/>
+      <ellipse cx="6" cy="-78" rx="28" ry="6" fill="#e9c46a"/><path d="M-8 -78 Q6 -100 20 -78Z" fill="#e9c46a"/><rect x="-8" y="-82" width="28" height="4" fill="#b5651d"/>
+      <path d="M0 -40 L-40 -48" stroke="#c98b5e" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-36 -44 Q-140 -170 -300 -150" stroke="#3b2a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-300 -150 Q-310 -40 -322 22" style="stroke:var(--glint)" stroke-width="1.5" fill="none"/>
+    </g>
+    <!-- boia e ondas -->
+    <g transform="translate(618 470)">
+      <ellipse class="ripple" rx="40" ry="8" fill="none" style="stroke:var(--glint)" stroke-width="2"/>
+      <ellipse class="ripple b" rx="40" ry="8" fill="none" style="stroke:var(--glint)" stroke-width="2"/>
+      <g class="bobber"><line x1="0" y1="-30" x2="0" y2="-16" stroke="#222" stroke-width="2"/><path d="M-11 -6 a11 11 0 0 1 22 0z" style="fill:var(--bob)"/><path d="M-11 -6 a11 11 0 0 0 22 0z" fill="#fff"/></g>
+    </g>
+    <g id="reeds" stroke="#4b6b2e"></g>
+  </svg>
 </section>
-</main>
 
-<footer class="band" style="padding-block:28px">
+<section class="band lakeband" id="lagos">
   <div class="wrap">
-    <div class="row"><span>Rancho do Tigre · pesqueiro</span><span>Dia inteiro R$ 70 · Meio período R$ 50</span></div>
-    <div id="credits"></div>
+    <h2>Três lagos, um para cada jeito de pescar</h2>
+    <p class="lead">Os desenhos mostram o tamanho de cada lago em escala. Todos têm margem gramada, sombra e acesso de carro até perto da água.</p>
+    <div class="lakes" id="lakeList"></div>
+  </div>
+</section>
+
+<section class="band" id="peixes">
+  <div class="wrap">
+    <h2>O que tem na água</h2>
+    <p class="lead">Peixes criados em tanque próprio e repostos toda semana. Preço por quilo para quem leva o peixe no pesque-pague.</p>
+    <div class="fish" id="fishList"></div>
+  </div>
+</section>
+
+<section class="band woodband" id="precos">
+  <div class="wrap">
+    <h2>Quadro de preços</h2>
+    <div class="board">
+      <div class="sheet"><h3>Pescaria</h3><table id="priceFish"></table></div>
+      <div class="sheet"><h3>Aluguel e extras</h3><table id="priceExtra"></table></div>
+    </div>
+    <p class="note">Crianças até 10 anos não pagam entrada acompanhadas de um adulto pagante. Aceitamos Pix, débito e crédito. O peixe é pesado e limpo na hora, na balança da casa.</p>
+  </div>
+</section>
+
+<section class="band" id="estrutura">
+  <div class="wrap">
+    <h2>Estrutura para ficar o dia todo</h2>
+    <p class="lead">Quem não pesca também se diverte: tem comida, sombra e espaço para as crianças.</p>
+    <div class="feat" id="featList"></div>
+  </div>
+</section>
+
+<section class="band" id="horarios" style="background:var(--panel)">
+  <div class="wrap two">
+    <div>
+      <h2>Horários</h2>
+      <ul class="hours">
+        <li class="off"><b>Seg e ter</b><span>Fechado para manutenção dos lagos</span></li>
+        <li><b>Qua a sex</b><span>6h às 18h, restaurante das 11h às 16h</span></li>
+        <li><b>Sáb e dom</b><span>6h às 18h, restaurante das 11h às 17h</span></li>
+        <li><b>Feriados</b><span>Abertos, inclusive segunda e terça</span></li>
+        <li><b>Noturna</b><span>Último sábado do mês, das 18h às 23h, com reserva pelo WhatsApp (11) 95555-0123</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Regras do pesqueiro</h2>
+      <ol class="rules">
+        <li>Uma vara por pescador no pesque-pague; até duas no pesque-solte.</li>
+        <li>No pesque-solte, só anzol sem farpa e alicate de contenção. Molhe as mãos antes de tocar no peixe.</li>
+        <li>Iscas vivas e massas de fora só com autorização do caixa.</li>
+        <li>Todo peixe fisgado no pesque-pague é pesado e cobrado.</li>
+        <li>Proibido som alto, vidro na beira do lago e entrar na água.</li>
+        <li>Crianças sempre acompanhadas de um adulto perto do lago.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="chegar">
+  <div class="wrap">
+    <h2>Como chegar</h2>
+    <p class="lead">A 40 minutos de Campinas, com 3 km de estrada de terra bem conservada no final. Dá para ir de carro baixo.</p>
+    <div class="route">
+      <div class="stop"><i></i><b>Campinas</b><span>Saída pela Rod. D. Pedro I</span></div>
+      <div class="stop"><i></i><b>Km 87</b><span>Pegue a saída para Bairro das Pedras</span></div>
+      <div class="stop"><i></i><b>Posto Ipê</b><span>Vire à direita na estrada de terra</span></div>
+      <div class="stop"><i></i><b>Placa vermelha</b><span>Siga 3 km até a porteira</span></div>
+      <div class="stop"><i></i><b>Águas Claras</b><span>Estacionamento ao lado do lago</span></div>
+    </div>
+    <div class="addr">
+      <div><b>Estrada Municipal das Pedras, km 3</b><br><span style="color:var(--mute)">Bairro das Pedras, Itatiba SP</span></div>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Itatiba%20SP" target="_blank" rel="noopener">Abrir no mapa</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="foot">
+      <div><h3>Pesqueiro Águas Claras</h3><p>Pesque-pague, pesque-solte e restaurante na beira do lago.</p></div>
+      <div><h3>Contato</h3><p>WhatsApp (11) 95555-0123</p><p>contato@aguasclaras.example</p><p>Instagram @pesqueiroaguasclaras</p></div>
+      <div><h3>Horário</h3><p>Quarta a domingo e feriados</p><p>6h às 18h</p></div>
+      <div><h3>Endereço</h3><p>Estrada Municipal das Pedras, km 3</p><p>Itatiba SP</p></div>
+    </div>
+    <p class="sample">Nome, preços, telefone e endereço são exemplos. Troque pelos dados do seu pesqueiro.</p>
   </div>
 </footer>
 
 <script>
 {
-  const W='https://commons.wikimedia.org/wiki/File:';
-  const f=(src,alt,cap,pos)=>`<figure><img src="img/${src}" alt="${alt}" style="object-position:${pos||'50% 50%'}" loading="lazy">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
-  const peixes=[
-    {n:'Pirarucu',s:'Arapaima gigas',t:'O maior peixe de escama do Brasil. Sobe à superfície para respirar, e quando pega a isca vem com salto e cabeçada. É o troféu do lago.',cls:'wide big',ph:f('rancho/pirarucu.jpg','Pescador agachado atrás de um pirarucu enorme deitado sobre a lona azul','','50% 60%')},
-    {n:'Pirarara',s:'Phractocephalus hemioliopterus',t:'A do rabo vermelho. Corpo grosso, força bruta e muita resistência. No lago tem a comum e também a leucística, amarelada, que chama atenção de longe.',cls:'wide',ph:f('rancho/pirarara-1.jpg','Pescador segurando uma pirarara grande de rabo vermelho','comum','50% 50%')+f('rancho/pirarara-leucistica.jpg','Jovem segurando uma pirarara leucística amarelada','leucística','50% 60%')},
-    {n:'Cachara',s:'Pseudoplatystoma reticulatum',t:'Listrada como tigre, de cabeça achatada. Arranca rápido quando sente o anzol.',ph:f('rancho/cachara.jpg','Garoto segurando uma cachara listrada','','50% 70%')},
-    {n:'Cachapira',s:'Híbrido de cachara com pirarara',t:'Junta o pintado da cachara com o corpo grosso da pirarara. Briga das boas.',ph:f('rancho/cachapira.jpg','Pescador sorrindo com uma cachapira pintada','','50% 60%')},
-    {n:'Pira-onça',s:'Peixe de couro pintado',t:'Pintada como onça e valente como ela. Dá trabalho até chegar na margem.',ph:f('rancho/pira-onca.jpg','Garoto segurando uma pira-onça pintada','','50% 70%')},
-    {n:'Jaú',s:'Zungaro zungaro',t:'O gigante dos bagres brasileiros. Pesado, puxa para o fundo e cansa o braço.',ph:f('peixes/jau.jpg','Jaú segurado por um pescador (foto ilustrativa)','foto ilustrativa','50% 72%')},
-    {n:'Tambaqui',s:'Colossoma macropomum',t:'O peixe de escama redondo e forte, aqui com a cor dourada. Esperto na isca e puxa de lado.',cls:'wide',ph:f('rancho/tambaqui-1.jpg','Pescador segurando um tambaqui dourado grande','','50% 55%')+f('rancho/tambaqui-2.jpg','Pescador abraçando um tambaqui dourado','','50% 55%')}
-  ];
-  document.getElementById('fish').innerHTML=peixes.map(p=>`<article class="fc ${p.cls||''}"><div class="ph">${p.ph}</div><div class="tx"><h3>${p.n}</h3><p class="sci">${p.s}</p><p>${p.t}</p></div></article>`).join('');
+const lakes = [
+  {nome:'Lago Grande', tipo:'Pesque-pague', area:22000, prof:'2,5 m', peixes:'Tilápia, tambacu, pacu, carpa', bom:'Família e iniciantes', shape:0},
+  {nome:'Lago do Pintado', tipo:'Pesque-solte', area:11000, prof:'3,5 m', peixes:'Pintado, dourado, tambacu', bom:'Esportiva e troféus', shape:1},
+  {nome:'Lago Mirim', tipo:'Pesque-pague infantil', area:3000, prof:'1,2 m', peixes:'Tilápia', bom:'Crianças até 12 anos', shape:2}
+];
+const fish = [
+  {n:'Tilápia', kg:'R$ 22', peso:'0,5 a 1,5 kg', lago:'Lago Grande e Mirim', c:'#8c9ea3', b:'#d5dee0', p:'bars', k:1},
+  {n:'Tambacu', kg:'R$ 26', peso:'2 a 8 kg', lago:'Lago Grande', c:'#3f4f4c', b:'#e2a64b', p:'none', k:1.15},
+  {n:'Pacu', kg:'R$ 26', peso:'1 a 5 kg', lago:'Lago Grande', c:'#6f7b80', b:'#c9cfcf', p:'none', k:1.25},
+  {n:'Carpa', kg:'R$ 20', peso:'2 a 10 kg', lago:'Lago Grande', c:'#a27a34', b:'#e8cf8e', p:'scale', k:.95},
+  {n:'Pintado', kg:'Só solte', peso:'4 a 20 kg', lago:'Lago do Pintado', c:'#7e8a8e', b:'#eef0ee', p:'spots', k:.62},
+  {n:'Dourado', kg:'Só solte', peso:'2 a 10 kg', lago:'Lago do Pintado', c:'#e0a224', b:'#f6dc8a', p:'lines', k:.8}
+];
+const priceFish = [
+  ['Entrada pesque-pague','por pessoa, dia todo','R$ 30'],
+  ['Pesque-solte','diária, Lago do Pintado','R$ 80'],
+  ['Pescaria noturna','18h às 23h, reserva pelo WhatsApp','R$ 60'],
+  ['Tilápia','por kg, limpa','R$ 22'],
+  ['Tambacu e pacu','por kg, limpo','R$ 26'],
+  ['Carpa','por kg, limpa','R$ 20']
+];
+const priceExtra = [
+  ['Vara com molinete','por dia','R$ 15'],
+  ['Vara de bambu','por dia','R$ 8'],
+  ['Ração ou massa','pote 500 g','R$ 8'],
+  ['Minhoca','pote','R$ 10'],
+  ['Quiosque com churrasqueira','até 15 pessoas, sem reserva','R$ 60'],
+  ['Filetagem','por kg','R$ 5']
+];
+const feats = [
+  ['Restaurante','Tilápia frita, porções e almoço caseiro no fogão a lenha.','M4 20h16M6 20V10m12 10V10M3 10h18l-2-5H5zM9 5V3m6 2V3'],
+  ['Quiosques','12 quiosques com churrasqueira, pia e mesa na sombra. Sem reserva: por ordem de chegada.','M2 11 12 4l10 7M5 10v10m14-10v10M9 20v-5h6v5'],
+  ['Loja de pesca','Iscas, anzóis, linhas e aluguel de varas no caixa.','M6 3v12a4 4 0 0 0 8 0v-3m0 0-2 2m2-2 2 2M6 3h0'],
+  ['Limpeza do peixe','Peixe pesado, limpo e embalado com gelo para levar.','M3 12c4-6 10-6 14 0-4 6-10 6-14 0zm14 0 4-4v8z'],
+  ['Área kids','Parquinho na grama, visível de três quiosques.','M4 21V8l8-5 8 5v13M9 21v-6h6v6'],
+  ['Estacionamento','Gratuito, com 80 vagas e parte coberta.','M5 21V3h8a5 5 0 0 1 0 10H5'],
+  ['Banheiros e vestiário','Com chuveiro quente e fraldário.','M7 3v18M17 3v18M7 12h10M4 3h6M14 3h6'],
+  ['Acessibilidade','Píer com rampa e vaga reservada perto do lago.','M12 4a2 2 0 1 0 0 .1M9 9h6l-1 6H9m0 0-2 6m5-6 3 6']
+];
+const blobs = [
+  'M10 70 C10 20 80 5 140 15 C200 25 240 50 230 95 C220 140 150 150 90 140 C30 130 10 110 10 70Z',
+  'M20 80 C15 40 60 20 110 30 C150 38 200 20 225 55 C250 90 200 135 140 130 C90 126 25 125 20 80Z',
+  'M30 75 C30 40 80 25 130 40 C180 55 200 100 160 125 C120 150 30 120 30 75Z'
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const maxA = Math.max(...lakes.map(l => l.area));
+document.getElementById('lakeList').innerHTML = lakes.map(l => {
+  const s = Math.sqrt(l.area / maxA);
+  const area = l.area.toLocaleString('pt-BR');
+  return `<article class="lk">
+    <svg viewBox="0 0 240 150" aria-hidden="true"><g transform="translate(${120 - 120*s} ${75 - 75*s}) scale(${s})">
+      <path d="${blobs[l.shape]}" fill="#5fb0b8" stroke="#e3a33b" stroke-width="${6/s}"/>
+      <path d="${blobs[l.shape]}" fill="#0a3f4a" opacity=".35" transform="translate(30 20) scale(.75)"/></g></svg>
+    <div><span class="tag">${esc(l.tipo)}</span><h3>${esc(l.nome)}</h3>
+    <dl><dt>Área</dt><dd>${area} m²</dd><dt>Fundo</dt><dd>${esc(l.prof)}</dd><dt>Peixes</dt><dd>${esc(l.peixes)}</dd><dt>Bom para</dt><dd>${esc(l.bom)}</dd></dl></div>
+  </article>`;
+}).join('');
 
-  const regras=[
-    ['Proibido anzol com fisga','Use anzol sem fisga: o peixe solta fácil e volta inteiro para a água.'],
-    ['Proibido multifilamento','Só linha monofilamento no lago.'],
-    ['Proibido cabresto','Nada de cabresto na montagem.'],
-    ['Proibido elástico','Não é permitido usar elástico na pescaria.'],
-    ['Proibido dois anzóis na linha','Um anzol por linha, sempre.'],
-    ['Apenas duas varas por pescador','Cada pescador usa no máximo duas varas.',true]
-  ];
-  document.getElementById('rules').innerHTML=regras.map(([b,s,ok])=>`<li class="${ok?'ok':''}"><span class="ic" aria-hidden="true">${ok?'2':'×'}</span><div><b>${b}</b><span>${s}</span></div></li>`).join('');
+const fishSVG = f => {
+  const y = v => (50 + (v - 50) * f.k).toFixed(1);
+  const body = `M18 50 C40 ${y(12)} 120 ${y(8)} 160 ${y(44)} L192 ${y(18)} L184 50 L192 ${y(82)} L160 ${y(56)} C120 ${y(92)} 40 ${y(88)} 18 50Z`;
+  let pat = '';
+  if (f.p === 'bars') pat = [60,80,100,120,140].map(x => `<rect x="${x}" y="0" width="7" height="100" fill="#3f4f54" opacity=".25"/>`).join('');
+  if (f.p === 'spots') { let s = 7; pat = Array.from({length:22}, () => { s = s*16807 % 2147483647; const x = 45 + s % 110; s = s*16807 % 2147483647; return `<circle cx="${x}" cy="${36 + s % 22}" r="${2.5 + s % 3}" fill="#1c2224"/>`; }).join(''); }
+  if (f.p === 'lines') pat = [38,46,54].map(v => `<path d="M40 ${v} H160" stroke="#a86b10" stroke-width="2" opacity=".6"/>`).join('');
+  if (f.p === 'scale') pat = [60,80,100,120,140].map(x => `<path d="M${x} 30 q8 10 0 20 q8 10 0 20" stroke="#6b4c18" fill="none" stroke-width="2" opacity=".5"/>`).join('');
+  const id = 'c' + f.n.replace(/\W/g, '');
+  return `<svg viewBox="0 0 210 100" aria-hidden="true"><defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs>
+    <ellipse cx="105" cy="${(50 + 44*f.k).toFixed(0)}" rx="80" ry="4" fill="#000" opacity=".08"/>
+    <path d="M70 ${y(16)} L110 ${y(2)} L120 ${y(20)}Z" fill="${f.c}"/><path d="M80 ${y(84)} L105 ${y(98)} L112 ${y(80)}Z" fill="${f.c}"/>
+    <path d="${body}" fill="${f.c}"/>
+    <g clip-path="url(#${id})"><rect x="0" y="52" width="210" height="60" fill="${f.b}"/>${pat}<rect x="0" y="0" width="210" height="${y(30)}" fill="#fff" opacity=".12"/></g>
+    <path d="M58 ${y(30)} Q50 50 58 ${y(70)}" stroke="#000" opacity=".25" fill="none" stroke-width="2"/>
+    <circle cx="36" cy="${y(44)}" r="5" fill="#fff"/><circle cx="35" cy="${y(44)}" r="2.6" fill="#111"/>
+    ${f.n === 'Pintado' ? '<path d="M20 52 q-10 8 -14 18 M22 54 q-4 10 -2 20" stroke="#333" fill="none" stroke-width="1.5"/>' : ''}</svg>`;
+};
+document.getElementById('fishList').innerHTML = fish.map(f => `<article class="fc">${fishSVG(f)}
+  <div class="row"><h3>${esc(f.n)}</h3><span class="kg">${esc(f.kg)}${f.kg.startsWith('R$') ? '/kg' : ''}</span></div>
+  <p>${esc(f.peso)} no ${esc(f.lago)}</p></article>`).join('');
 
-  document.getElementById('credits').innerHTML=`Fotos dos peixes: Rancho do Tigre. Foto ilustrativa do jaú por <a href="${W}${encodeURI('Jaú_catfish.jpg')}" rel="noopener">Waltman30</a> (CC BY-SA 4.0), via Wikimedia Commons.`;
+const rows = list => list.map(([a, b, c]) => `<tr><td>${esc(a)}<small>${esc(b)}</small></td><td>${esc(c)}</td></tr>`).join('');
+document.getElementById('priceFish').innerHTML = rows(priceFish);
+document.getElementById('priceExtra').innerHTML = rows(priceExtra);
+
+document.getElementById('featList').innerHTML = feats.map(([t, d, p]) => `<div class="ft">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>
+  <h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+
+// cena: árvores, postes do píer e taboas
+let seed = 11;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const xs = [30,90,140,380,430,470,520,700,760,1180,1240,1300,1370,1420];
+document.getElementById('trees').innerHTML = xs.map(x => { const s = .7 + rnd()*.6; return `<use href="#tree" transform="translate(${x} ${352 + rnd()*14}) scale(${s.toFixed(2)})"/>`; }).join('');
+document.getElementById('posts').innerHTML = Array.from({length:8}, (_, i) => `<rect x="${900 + i*76}" y="446" width="10" height="${70 + i*4}"/>`).join('');
+document.getElementById('reeds').innerHTML = [10,34,52,80,104,1330,1360,1390,1420].map(x => `<use href="#reed" transform="translate(${x} 600) scale(${(.9 + rnd()*.7).toFixed(2)}) rotate(${(rnd()*14 - 7).toFixed(1)})"/>`).join('');
 }
 </script>
 </body>
